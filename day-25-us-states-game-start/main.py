@@ -13,10 +13,7 @@ states_data=data.state.to_list()
 while len(guessed_states)<=len(states_data):
     answer_state = screen.textinput(title=f"{len(guessed_states)}/{len(states_data)} states correct", prompt="what is the state's name?").title()
     if answer_state=="Exit":
-        missing_states=[]
-        for state in states_data:
-            if state not in guessed_states:
-                missing_states.append(state)
+        missing_states=[state for state in states_data if state not in guessed_states]
         df=pandas.DataFrame(missing_states)
         df.to_csv("missing_data_set.csv")
         break    #tutor instructed to just save the missing names into a csv file
